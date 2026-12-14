@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241912">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Train">
+<title>My Train</title>
+<meta name="claude:search" content="Personal commuter train times app. Shows upcoming trains for saved routes with depart, arrive and duration, any date and time, and a ride view with every stop, the current stop and stops left. Dark warm wood look with an ember accent, like a transit departure board.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="routes"><div id="routes" style="display:contents"></div><button id="other" class="chip">Other</button></div>
+  <div class="bar">
+    <button id="flip" class="chip" aria-label="Flip direction">Flip</button>
+    <input id="date" type="date" aria-label="Date">
+    <input id="time" type="time" aria-label="Time">
+    <button id="today" class="chip">Now</button>
+  </div>
+  <div id="custom" class="custom" hidden>
+    <select id="from" aria-label="From"></select>
+    <select id="to" aria-label="To"></select>
+  </div>
+</header>
+
+<main id="list" class="view"></main>
+
+<section id="ride" class="view" hidden>
+  <div class="rtop">
+    <button id="back" class="chip">Trains</button>
+    <div class="rtitle" id="rtitle"></div>
+    <button id="gps" class="chip">GPS off</button>
+  </div>
+  <div class="big" id="big"></div>
+  <ul class="stops" id="stops"></ul>
+  <p class="hint" id="hint">Tap a stop if the train is somewhere else</p>
+</section>
+
+<section id="glance" class="view" hidden></section>
+
+<footer id="foot"></footer>
+<div id="sheet" class="sheet" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

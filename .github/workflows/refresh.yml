@@ -1,0 +1,35 @@
+name: Refresh timetable
+on:
+  schedule:
+    - cron: '0 10 * * 1'   # Mondays 5 AM Eastern
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download NJ Transit rail GTFS
+        run: |
+          mkdir -p /tmp/gtfs
+          curl -fsSL -o /tmp/rail.zip https://www.njtransit.com/rail_data.zip
+          unzip -o -q /tmp/rail.zip -d /tmp/gtfs
+      - name: Rebuild data.json
+        run: python3 -I tools/extract.py /tmp/gtfs /tmp/data.json
+      - name: Commit if the timetable changed
+        run: |
+          python3 -I - <<'PY'
+          import json
+          a=json.load(open('data.json')); b=json.load(open('/tmp/data.json'))
+          a.pop('built',None); b.pop('built',None)
+          open('/tmp/changed','w').write('1' if a!=b else '0')
+          PY
+          if [ "$(cat /tmp/changed)" = "1" ]; then
+            cp /tmp/data.json data.json
+            git config user.name "timetable-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data.json && git commit -m "Refresh NJ Transit timetable" && git push
+          else
+            echo "No timetable change"
+          fi
